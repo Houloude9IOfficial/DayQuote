@@ -1,3 +1,6 @@
+const quoteEndpoint = 'https://geek-quote-api.vercel.app/v1/quote';
+let debugging = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
 const refreshButton = document.getElementById('refresh');
 refreshButton.addEventListener('click', async function() {
     console.log('Refresh button clicked');
@@ -9,4 +12,29 @@ refreshButton.addEventListener('click', async function() {
 });
 
 async function fetchQuote() {
+    if (!debugging) {
+    displayQuote({ quote: 'Loading...', author: '' });
+    return;
+    }
+    try {
+        const response = await fetch(quoteEndpoint);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        displayQuote(data);
+    } catch (error) {
+        console.error('Error fetching quote:', error);
+    }
 }
+
+function displayQuote(quoteData) {
+    const quoteText = document.getElementById('quote');
+    const quoteAuthor = document.getElementById('author');
+    quoteText.innerHTML = `&#8220;${quoteData.quote}&#8220;`;
+    quoteAuthor.textContent = `- ${quoteData.author}`;
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+    await fetchQuote();
+});
