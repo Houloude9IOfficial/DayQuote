@@ -42,6 +42,7 @@ h1 {
     margin: 4px 2px;
     cursor: pointer;
     transition: all 0.15s ease-in-out;
+    transition: border, color 0.15s ease-in-out;
 }
 
 .btn:hover {
@@ -55,14 +56,14 @@ h1 {
 }
 
 .btn:disabled {
-    background-color: #0a0a0a;
-    color: #505050;
+    /* background-color: #0a0a0a;
+    /* color: #505050; */
     cursor: not-allowed;
 }
 
 footer {
     position: fixed;
-    bottom: 1px;
+    bottom: 10px;
     left: 0;
     right: 0;
     width: 100%;

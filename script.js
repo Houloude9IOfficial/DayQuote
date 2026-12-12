@@ -32,9 +32,16 @@ function displayQuote(quoteData) {
     const quoteText = document.getElementById('quote');
     const quoteAuthor = document.getElementById('author');
     quoteText.innerHTML = `&#8220;${quoteData.quote}&#8220;`;
-    quoteAuthor.textContent = `- ${quoteData.author}`;
+    quoteAuthor.textContent = `- ${modifyAuthor(quoteData.author)}`;
 }
 
 document.addEventListener('DOMContentLoaded', async function() {
     await fetchQuote();
 });
+
+function modifyAuthor(author) {
+    if (String(author).toLowerCase() === 'unknown author') {
+        return 'Unknown';
+    }
+    return author;
+}
