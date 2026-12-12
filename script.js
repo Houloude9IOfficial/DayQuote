@@ -2,6 +2,9 @@ const quoteEndpoint = 'https://geek-quote-api.vercel.app/v1/quote';
 let debugging = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
 const refreshButton = document.getElementById('refresh');
+const copyButton = document.getElementById('copy');
+
+
 refreshButton.addEventListener('click', async function() {
     console.log('Refresh button clicked');
     refreshButton.disabled = true;
@@ -9,6 +12,22 @@ refreshButton.addEventListener('click', async function() {
     await fetchQuote();
     refreshButton.disabled = false;
     refreshButton.textContent = 'New Quote';
+});
+
+copyButton.addEventListener('click', async function() {
+    const quoteText = document.getElementById('quote').textContent;
+    const quoteAuthor = document.getElementById('author').textContent;
+    const fullQuote = `${quoteText} ${quoteAuthor}`;
+    try {
+        await navigator.clipboard.writeText(fullQuote);
+        console.log('Quote copied to clipboard');
+        copyButton.textContent = 'Copied!';
+        setTimeout(() => {
+            copyButton.textContent = 'Copy Quote';
+        }, 2000);
+    } catch (err) {
+        console.error('Failed to copy: ', err);
+    }
 });
 
 async function fetchQuote() {
