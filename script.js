@@ -31,7 +31,7 @@ copyButton.addEventListener('click', async function() {
 });
 
 async function fetchQuote() {
-    if (!debugging) {
+    if (debugging) {
     displayQuote({ quote: 'Loading...', author: '' });
     return;
     }
