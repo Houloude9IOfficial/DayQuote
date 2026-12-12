@@ -11,13 +11,16 @@ h1 {
 
 .quote {
     font-family: Montserrat, sans-serif;
+    word-wrap: normal;
+    font-size: 200%;
 }
 
 .q-cont {
     text-align: center;
     vertical-align: middle;
-    display: flex;
     justify-content: center;
+    margin-top: 15%;
+    margin-bottom: 15%;
 }
 
 .btn {
@@ -37,6 +40,27 @@ h1 {
 
 .btn:hover {
     border: 1px solid #0a0a0a; 
-    background-color: #1a1a1a;
+    color: #909090;
+}
+
+.btn:active {
+    background-color: #0a0a0a;
     color: #FAFAFA;
+}
+
+.btn:disabled {
+    background-color: #0a0a0a;
+    color: #505050;
+    cursor: not-allowed;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    color: #FAFAFA;
+    text-align: center;
+    border-radius: 15px 15px 0px 0px;
 }
